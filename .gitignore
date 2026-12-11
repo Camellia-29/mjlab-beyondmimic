@@ -1,24 +1,46 @@
-wandb/
-logs/
-onnx/
-videos/
+# ==========================================
+# Python & IDE
+# ==========================================
 __pycache__/
-MUJOCO_LOG.TXT
-debug.py
+*.py[cod]
+.venv/
 .vscode/
 *.ipynb_checkpoints/
-motions/
 *_rerun*
-artifacts/
-.venv/
-render_robots.py
-benchmark_results/
 
-# Documentation outputs.
-**/_build/*
-**/generated/*
-.venv/
-__pycache__/
+# ==========================================
+# Logs & Renders (忽略大日志和渲染文件)
+# ==========================================
 logs/
+wandb/
+artifacts/
+onnx/
+videos/
+benchmark_results/
+MUJOCO_LOG.TXT
+*.log
+
+# ==========================================
+# Data & Models (重点：防止把大文件推上 GitHub)
+# ==========================================
+# 忽略根目录下的 data 文件夹
+/data/
+
+# 忽略常见的模型权重和数据格式
+*.csv
 *.npz
 *.mp4
+*.pt
+
+# ==========================================
+# 强制放行所有 Python 脚本和核心代码
+# ==========================================
+!*.py
+!scripts/
+!src/
+!tests/
+
+# 忽略文档生成目录
+**/_build/*
+**/generated/*
+motions/
